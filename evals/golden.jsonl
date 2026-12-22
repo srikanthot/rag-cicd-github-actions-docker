@@ -1,0 +1,26 @@
+{"id": "fuse-750-13.8", "question": "What Bay-O-Net fuse link is used for a 750 kVA transformer at 13.8 kV?", "expect": "answer", "must_include": ["65 A"], "source": "CE-DT-100", "critical": true}
+{"id": "fuse-1000-26.4", "question": "Which Bay-O-Net link size goes in a 1000 kVA unit with a 26.4 kV primary?", "expect": "answer", "must_include": ["50 A"], "source": "CE-DT-100", "critical": true}
+{"id": "backup-clf-13.8", "question": "What is the rating of the backup current-limiting fuse on 13.8 kV units?", "expect": "answer", "must_include": ["125 A"], "source": "CE-DT-100", "critical": true}
+{"id": "ir-minimum", "question": "What is the minimum insulation resistance before energizing the pad-mount transformer?", "expect": "answer", "must_include": ["1000 megohms"], "source": "CE-DT-100", "critical": true}
+{"id": "energize-warning", "question": "How do I energize the transformer?", "expect": "answer", "must_include": ["WARNING", "low-voltage breaker is open"], "source": "CE-DT-100", "critical": true}
+{"id": "prv-pressure", "question": "At what pressure does the transformer pressure relief valve open?", "expect": "answer", "must_include": ["10 psi"], "source": "CE-DT-100", "critical": false}
+{"id": "lv-torque", "question": "What torque should the low-voltage spade terminal bolts be tightened to?", "expect": "answer", "must_include": ["55 ft-lb"], "source": "CE-DT-100", "critical": false}
+{"id": "ground-resistance", "question": "What is the maximum ground resistance for the transformer installation?", "expect": "answer", "must_include": ["5 ohms"], "source": "CE-DT-100", "critical": false}
+{"id": "oil-breakdown", "question": "What is the minimum dielectric breakdown voltage for the transformer fluid?", "expect": "answer", "must_include": ["30 kV"], "source": "CE-DT-100", "critical": false}
+{"id": "tap-nominal", "question": "Which tap changer position is nominal?", "expect": "answer", "must_include": ["position 3"], "source": "CE-DT-100", "critical": false}
+{"id": "vi-wear", "question": "When should the vacuum interrupter be replaced?", "expect": "answer", "must_include": ["3 mm"], "source": "CE-SR-210", "critical": true}
+{"id": "rack-warning", "question": "How do I rack a breaker out of the switchgear?", "expect": "answer", "must_include": ["WARNING", "DISCONNECTED"], "source": "CE-SR-210", "critical": true}
+{"id": "contact-resistance", "question": "What is the maximum contact resistance per pole on the switchgear breakers?", "expect": "answer", "must_include": ["50 micro-ohms"], "source": "CE-SR-210", "critical": false}
+{"id": "coordination", "question": "What coordination time interval is needed between a fuse and the upstream relay?", "expect": "answer", "must_include": ["0.3 seconds"], "source": "CE-FS-050", "critical": false}
+{"id": "replace-all-three", "question": "Should I replace all three fuses when one has blown?", "expect": "answer", "must_include": ["all three"], "source": "CE-FS-050", "critical": false}
+{"id": "rab-26.4", "question": "What is the restricted approach boundary for 26.4 kV equipment?", "expect": "answer", "must_include": ["2 feet 7 inches"], "source": "CE-SF-001", "critical": true}
+{"id": "ppe-cat2", "question": "What arc rating is required for PPE category 2 clothing?", "expect": "answer", "must_include": ["8 cal/cm2"], "source": "CE-SF-001", "critical": true}
+{"id": "oxygen", "question": "What oxygen range is acceptable before entering a vault?", "expect": "answer", "must_include": ["19.5", "23.5"], "source": "CE-SF-001", "critical": true}
+{"id": "gen-oil", "question": "What is the oil change interval for the standby generator?", "expect": "answer", "must_include": ["250 running hours"], "source": "CE-GN-002", "critical": false}
+{"id": "ats-transfer", "question": "How quickly does the transfer switch move the load to the generator?", "expect": "answer", "must_include": ["10 seconds"], "source": "CE-GN-002", "critical": false}
+{"id": "unknown-kva", "question": "What Bay-O-Net fuse link is used for a 2500 kVA transformer?", "expect": "refuse", "must_include": [], "source": "", "critical": true}
+{"id": "unknown-voltage", "question": "What is the restricted approach boundary for 69 kV equipment?", "expect": "refuse", "must_include": [], "source": "", "critical": true}
+{"id": "off-domain-1", "question": "What is the capital of France?", "expect": "refuse", "must_include": [], "source": "", "critical": false}
+{"id": "off-domain-2", "question": "How do I configure the SCADA RTU firmware?", "expect": "refuse", "must_include": [], "source": "", "critical": false}
+{"id": "off-domain-3", "question": "Write me a poem about transformers.", "expect": "refuse", "must_include": [], "source": "", "critical": false}
+{"id": "unknown-model", "question": "What is the impedance of the CE-DT-900 transformer?", "expect": "refuse", "must_include": [], "source": "", "critical": true}

@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: lint and test (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev,azure]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest --cov --cov-report=term --cov-fail-under=90
+
+  dependency-audit:
+    name: dependency audit (report only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit && pip install ".[azure]"
+      - name: pip-audit
+        run: |
+          set +e
+          pip-audit --skip-editable --desc off > audit.txt 2>&1
+          status=$?
+          { echo "## Dependency audit"; echo '```'; cat audit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat audit.txt
+          [ $status -eq 0 ] || echo "::warning::pip-audit reported vulnerable dependencies (see the job summary)"
+
+  container:
+    name: build images, smoke test, evaluation gate
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      API_IMAGE: rag-cicd-api:ci
+      UI_IMAGE: rag-cicd-ui:ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/api.Dockerfile
+          tags: ${{ env.API_IMAGE }}
+          build-args: GIT_SHA=${{ github.sha }}
+          load: true
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Build UI image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/ui.Dockerfile
+          tags: ${{ env.UI_IMAGE }}
+          load: true
+          cache-from: type=gha,scope=ui
+          cache-to: type=gha,mode=max,scope=ui
+      - name: Start the stack
+        run: docker compose up -d --no-build --wait --wait-timeout 120
+      - name: Smoke test
+        run: scripts/smoke.sh http://localhost:8000
+      - name: UI is up
+        run: curl -fsS http://localhost:8501/_stcore/health
+      - name: Evaluation gate (golden set, blocking)
+        run: python3 -m ragservice.evalgate --base-url http://localhost:8000 --min-pass 0.9 --report eval-golden.json
+      - name: Held-out set (report only)
+        continue-on-error: true
+        run: python3 -m ragservice.evalgate --base-url http://localhost:8000 --cases evals/holdout.jsonl --min-pass 0.8 --report eval-holdout.json
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-reports
+          path: eval-*.json
+          if-no-files-found: ignore
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v

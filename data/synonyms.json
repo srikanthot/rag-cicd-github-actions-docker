@@ -1,0 +1,12 @@
+{
+  "_comment": "Query-side synonyms for the local provider, the same idea as an Azure AI Search synonym map. Keys and values are matched after stemming.",
+  "maximum": ["exceed", "max", "most", "limit"],
+  "minimum": ["least", "min"],
+  "range": ["between"],
+  "enter": ["entry"],
+  "replace": ["replacement"],
+  "interval": ["every"],
+  "energize": ["energization", "energizing"],
+  "remove": ["rack", "disconnect"],
+  "fuse": ["link"]
+}

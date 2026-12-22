@@ -1,0 +1,14 @@
+{"id": "ho-bil-26.4", "question": "What BIL rating do the 26.4 kV transformers have?", "expect": "answer", "must_include": ["125 kV BIL"], "source": "CE-DT-100", "critical": false}
+{"id": "ho-clearance-front", "question": "How much working space is needed in front of the transformer doors?", "expect": "answer", "must_include": ["10 feet"], "source": "CE-DT-100", "critical": false}
+{"id": "ho-moisture", "question": "What is the moisture limit for the transformer fluid?", "expect": "answer", "must_include": ["35 ppm"], "source": "CE-DT-100", "critical": false}
+{"id": "ho-retorque", "question": "When should the bushing torques be re-checked?", "expect": "answer", "must_include": ["30 days"], "source": "CE-DT-100", "critical": false}
+{"id": "ho-remote-racking", "question": "How far away should the operator stand during remote racking?", "expect": "answer", "must_include": ["20 feet"], "source": "CE-SR-210", "critical": true}
+{"id": "ho-control-power", "question": "What control voltage does the switchgear use?", "expect": "answer", "must_include": ["125 V DC"], "source": "CE-SR-210", "critical": false}
+{"id": "ho-inrush", "question": "What inrush should the transformer primary fuse ride through?", "expect": "answer", "must_include": ["12 times"], "source": "CE-FS-050", "critical": false}
+{"id": "ho-lab-26.4", "question": "What is the limited approach boundary at 26.4 kV?", "expect": "answer", "must_include": ["6 feet"], "source": "CE-SF-001", "critical": true}
+{"id": "ho-gen-rating", "question": "What is the kW rating of the standby generator?", "expect": "answer", "must_include": ["500 kW"], "source": "CE-GN-002", "critical": false}
+{"id": "ho-loadbank", "question": "How often is the generator load-bank tested and at what load?", "expect": "answer", "must_include": ["75 percent"], "source": "CE-GN-002", "critical": false}
+{"id": "ho-refuse-price", "question": "How much does a 500 kVA transformer cost?", "expect": "refuse", "must_include": [], "source": "", "critical": true}
+{"id": "ho-refuse-sf6", "question": "What is the SF6 gas pressure in the switchgear?", "expect": "refuse", "must_include": [], "source": "", "critical": true}
+{"id": "ho-refuse-cat3", "question": "What arc rating is needed for PPE category 3?", "expect": "refuse", "must_include": [], "source": "", "critical": true}
+{"id": "ho-refuse-weather", "question": "Will it rain tomorrow?", "expect": "refuse", "must_include": [], "source": "", "critical": false}

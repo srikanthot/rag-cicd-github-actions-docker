@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}
+    image: ${API_IMAGE:-rag-cicd-api:local}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RAG_PROVIDER: ${RAG_PROVIDER:-local}
+    ports:
+      - "8000:8000"
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+    image: ${UI_IMAGE:-rag-cicd-ui:local}
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
