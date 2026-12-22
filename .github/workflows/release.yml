@@ -39,7 +39,7 @@ jobs:
             type=raw,value=${{ github.event.workflow_run.head_sha || github.sha }}
             type=raw,value=main,enable=${{ github.event_name == 'workflow_run' }}
             type=semver,pattern={{version}}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/${{ matrix.image }}.Dockerfile
