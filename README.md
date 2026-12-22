@@ -1,4 +1,4 @@
-# RAG CI/CD — GitHub Actions, Docker and an evaluation gate
+# RAG CI/CD - GitHub Actions, Docker and an evaluation gate
 
 A question-answering service over equipment manuals, built around the delivery pipeline: every change is linted, unit-tested, built into container images, started with Docker Compose, smoke-tested, and **scored against a golden question set before it can ship**. Images go to GitHub Container Registry, and a deploy workflow rolls out to Azure Container Apps with an automatic rollback if the live checks fail.
 
@@ -60,7 +60,7 @@ The held-out set was written after the golden set was passing. Its first run was
 | Links | none | Signed Blob Storage URL opened at the cited page |
 | Needs | nothing | Azure OpenAI and AI Search (Storage optional) |
 
-The local provider exists so the exact image that ships can be tested in CI with no cloud account or API cost. Both providers return a relevance score in 0–1, so one grounding gate works for both:
+The local provider exists so the exact image that ships can be tested in CI with no cloud account or API cost. Both providers return a relevance score in 0-1, so one grounding gate works for both:
 
 - the top-ranked chunk must clear `SCORE_THRESHOLD` (default 0.5);
 - every number in the question (a kVA rating, a voltage, a model number) must appear in that chunk, so "2500 kVA" is refused instead of being answered from the 750 kVA row.
