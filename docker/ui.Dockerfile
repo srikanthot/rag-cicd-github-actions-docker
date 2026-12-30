@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 API_URL=http://api:8000
 RUN pip install --no-cache-dir "streamlit>=1.36" "requests>=2.31" && useradd --create-home --uid 10001 app
 WORKDIR /app
